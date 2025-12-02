@@ -23,7 +23,7 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password) => {
     try {
       // Aquí pondrías tu endpoint de login
-      const response = await api.post('/usuario/login', { email, password });
+      const response = await api.post('/api/usuario/login', { email, password });
       const { token, user } = response.data;
       
       localStorage.setItem('token', token);
