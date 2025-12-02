@@ -1,4 +1,4 @@
-// src/services/api.js
+// src/services/api.js - VERSIÓN ACTUALIZADA
 import api from '../config/axios';
 
 export const lotesAPI = {
@@ -25,10 +25,23 @@ export const compradoresAPI = {
 
 export const especiesAPI = {
   getAll: () => api.get('/especie/todos'),
-  create: (data) => api.post('/especie/crear', data)
+  getById: (id) => api.get(`/especie/${id}`),
+  create: (data) => api.post('/especie/crear', data),
+  update: (id, data) => api.put(`/especie/actualizar/${id}`, data),
+  delete: (id) => api.delete(`/especie/borrar/${id}`),
+  getByLote: (id_lte) => api.get(`/especie/lote/${id_lte}`),
+  getAvailable: () => api.get('/especie/disponibles')
 };
 
 export const tiposAPI = {
   getAll: () => api.get('/tipo/todos'),
   create: (data) => api.post('/tipo/crear', data)
+};
+
+export const uploadAPI = {
+  uploadImage: (formData) => api.post('/upload', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data'
+    }
+  })
 };

@@ -1,17 +1,17 @@
-// src/App.js - VERSIÓN CORRECTA PARA REACT (sin Express!)
+// src/App.js - AÑADIR NUEVAS RUTAS
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './auth/AuthContext';
 import MainLayout from './components/layout/MainLayout';
 import Home from './components/Home';
 import Login from './components/auth/Login';
-// import Register from './components/auth/Register';
+import Register from './components/auth/Register';
 import LoteList from './components/comprador/LoteList';
 import Carrito from './components/comprador/Carrito';
 import DashboardAdmin from './components/admin/DashboardAdmin';
+import EspecieManager from './components/admin/EspecieManager'; // Nuevo
 import CompraExitosa from './components/comprador/CompraExitosa';
 
-// Componente para rutas protegidas
 const ProtectedRoute = ({ children, requireAdmin = false }) => {
   const { isAuthenticated, loading, isAdmin } = useAuth();
 
@@ -49,12 +49,18 @@ const AppRoutes = () => {
           </ProtectedRoute>
         } />
         
+        <Route path="admin/especies" element={
+          <ProtectedRoute requireAdmin>
+            <EspecieManager />
+          </ProtectedRoute>
+        } />
+        
         <Route path="*" element={<Navigate to="/" />} />
       </Route>
 
       {/* Rutas de auth fuera del layout */}
       <Route path="/login" element={<Login />} />
-      {/* <Route path="/registro" element={<Register />} /> */}
+      <Route path="/registro" element={<Register />} />
     </Routes>
   );
 };

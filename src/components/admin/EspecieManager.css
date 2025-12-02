@@ -1,0 +1,39 @@
+/* src/components/admin/EspecieManager.css */
+.especie-manager {
+  padding: 1rem;
+}
+
+.especie-manager .especie-image {
+  transition: transform 0.3s;
+}
+
+.especie-manager .especie-image:hover {
+  transform: scale(1.1);
+}
+
+.especie-manager .p-card {
+  margin-bottom: 1.5rem;
+}
+
+.especie-manager .p-datatable {
+  margin-top: 1rem;
+}
+
+.especie-manager .file-upload-container {
+  border: 2px dashed #ddd;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.especie-manager .file-upload-container:hover {
+  border-color: #2196F3;
+}
+
+.especie-manager .file-upload-container i {
+  font-size: 3rem;
+  color: #2196F3;
+  margin-bottom: 1rem;
+}

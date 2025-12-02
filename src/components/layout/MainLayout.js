@@ -18,49 +18,50 @@ const MainLayout = () => {
     navigate('/login');
   };
 
-  const items = [
-    {
-      label: 'Inicio',
-      icon: 'pi pi-home',
-      command: () => navigate('/')
-    },
-    {
-      label: 'Lotes',
-      icon: 'pi pi-box',
-      command: () => navigate('/lotes')
-    },
-    {
-      label: 'Comprar',
-      icon: 'pi pi-shopping-cart',
-      command: () => navigate('/carrito')
-    },
-    isAdmin() && {
-      label: 'Administración',
-      icon: 'pi pi-cog',
-      items: [
-        {
-          label: 'Dashboard',
-          icon: 'pi pi-chart-bar',
-          command: () => navigate('/admin')
-        },
-        {
-          label: 'Gestionar Lotes',
-          icon: 'pi pi-box',
-          command: () => navigate('/admin/lotes')
-        },
-        {
-          label: 'Gestionar Especies',
-          icon: 'pi pi-fish',
-          command: () => navigate('/admin/especies')
-        },
-        {
-          label: 'Reportes',
-          icon: 'pi pi-chart-line',
-          command: () => navigate('/admin/reportes')
-        }
-      ]
-    }
-  ].filter(Boolean);
+  // En MainLayout.js, actualizar el menú:
+const items = [
+  {
+    label: 'Inicio',
+    icon: 'pi pi-home',
+    command: () => navigate('/')
+  },
+  {
+    label: 'Lotes',
+    icon: 'pi pi-box',
+    command: () => navigate('/lotes')
+  },
+  {
+    label: 'Comprar',
+    icon: 'pi pi-shopping-cart',
+    command: () => navigate('/carrito')
+  },
+  isAdmin() && {
+    label: 'Administración',
+    icon: 'pi pi-cog',
+    items: [
+      {
+        label: 'Dashboard',
+        icon: 'pi pi-chart-bar',
+        command: () => navigate('/admin')
+      },
+      {
+        label: 'Gestionar Especies',
+        icon: 'pi pi-fish',
+        command: () => navigate('/admin/especies')
+      },
+      {
+        label: 'Gestionar Lotes',
+        icon: 'pi pi-box',
+        command: () => navigate('/admin/lotes')
+      },
+      {
+        label: 'Reportes',
+        icon: 'pi pi-chart-line',
+        command: () => navigate('/admin/reportes')
+      }
+    ]
+  }
+].filter(Boolean);
 
   const start = (
     <div className="flex align-items-center">
