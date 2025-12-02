@@ -1,26 +1,39 @@
+:root {
+  --primary: #0f4c5c; /* Teal oscuro */
+  --secondary: #5f9ea0; /* Cadet Blue */
+  --accent: #ff6b6b; /* Coral vibrante */
+  --bg-color: #e0f7fa; /* Cyan muy pálido */
+  --text-main: #2d3436;
+  --glass: rgba(255, 255, 255, 0.85);
+  --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
+body {
+  background: linear-gradient(135deg, #e0f7fa 0%, #c2e9fb 100%);
+  color: var(--text-main);
+  font-family: 'Poppins', 'Segoe UI', sans-serif; /* Fuente más moderna */
+  min-height: 100vh;
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.App {
-  width: 100%;
-  min-height: 100vh;
-  display: block; 
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--secondary); 
+  border-radius: 5px;
 }

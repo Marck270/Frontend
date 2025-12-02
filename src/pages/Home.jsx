@@ -5,155 +5,93 @@ const Home = () => {
   const navigate = useNavigate();
 
   const productosDestacados = [
-    {
-      id: 1,
-      nombre: "Almeja Reina",
-      precio: "$85.00 / kg",
-      desc: "Apreciada por su exquisito sabor y versatilidad culinaria.",
-      img: "images/Almejas.jpg"
-    },
-    {
-      id: 2,
-      nombre: "Camarón",
-      precio: "$120.00 / kg",
-      desc: "Ideal para cócteles y platillos gourmet.",
-      img: "images/Camaron.jpg"
-    },
-    {
-      id: 3,
-      nombre: "Pulpo",
-      precio: "$160.00 / kg",
-      desc: "Captura del día, perfecto para asar.",
-      img: "images/Pulpo.jpg"
-    },
-    {
-      id: 4,
-      nombre: "Jaiba Azul",
-      precio: "$95.00 / kg",
-      desc: "Excelente para caldos y chilpachole.",
-      img: "images/Jaiba.jpg"
-    }
+    { id: 1, nombre: "Almeja Reina", precio: "$85.00 / kg", desc: "Sabor exquisito y versatilidad.", img: "images/Almejas.jpg" },
+    { id: 2, nombre: "Camarón", precio: "$120.00 / kg", desc: "Ideal para cócteles.", img: "images/Camaron.jpg" },
+    { id: 3, nombre: "Pulpo", precio: "$160.00 / kg", desc: "Captura del día.", img: "images/Pulpo.jpg" },
+    { id: 4, nombre: "Jaiba Azul", precio: "$95.00 / kg", desc: "Excelente para caldos.", img: "images/Jaiba.jpg" }
   ];
 
   return (
     <div className="home-container">
-      
-      <div className="top-bar">
-        <div className="contact-info">
-          <span>📞 (229) 555-0199</span>
-          <span>✉️ contacto@lonjadeveracruz.com</span>
-          <span>Veracruz, Ver.</span>
-        </div>
-        <div className="social-links">
-          <a href="https://www.facebook.com" target="_blank" rel="noreferrer">Facebook</a>
-          <a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a>
-          <a href="https://www.twitter.com" target="_blank" rel="noreferrer">X</a>
-        </div>
-      </div>
-
-      <nav className="sticky-nav">
+      <nav className="glass-nav">
         <div className="logo">
-          <h1>Lonja de Veracruz</h1>
+          <h1>LONJA<span>VERACRUZ</span></h1>
         </div>
-        <div className="nav-actions">
-          <button onClick={() => navigate('/login')} className="btn-nav-login">
-            Iniciar Sesión
-          </button>
-        </div>
+        <button onClick={() => navigate('/login')} className="btn-accent">
+          Iniciar Sesión
+        </button>
       </nav>
 
       <header className="hero-section">
-        <div className="hero-content">
-          <h2>La Frescura del Mar a tu Negocio</h2>
-          <p>Distribuimos la mejor calidad en pescados y mariscos de la región.</p>
+        <div className="hero-overlay">
+          <div className="hero-content">
+            <h2>Del Mar a tu Mesa</h2>
+            <p>La frescura del océano con un solo click.</p>
+            <button className="btn-hero" onClick={() => navigate('/login')}>Explorar Catálogo</button>
+          </div>
         </div>
       </header>
 
       <section className="info-section">
-        <h2>¿Por qué elegirnos?</h2>
+        <h2 className="section-title">¿Por qué nosotros?</h2>
         <div className="features-grid">
           <div className="feature-card">
             <span className="feature-icon">🌊</span>
-            <h3>Calidad Garantizada</h3>
-            <p>Nuestros productos provienen directamente de las mejores costas, garantizando frescura diaria.</p>
+            <h3>Frescura Total</h3>
+            <p>Directo de las costas veracruzanas a tu negocio cada mañana.</p>
           </div>
           <div className="feature-card">
-            <span className="feature-icon">🚚</span>
-            <h3>Logística Eficiente</h3>
-            <p>Control de lotes y distribución optimizada para que el producto llegue en perfectas condiciones.</p>
+            <span className="feature-icon">🚀</span>
+            <h3>Envío Rápido</h3>
+            <p>Logística optimizada para mantener la cadena de frío intacta.</p>
           </div>
           <div className="feature-card">
             <span className="feature-icon">🤝</span>
-            <h3>Trato Directo</h3>
-            <p>Conectamos directamente con compradores mayoristas y minoristas sin intermediarios innecesarios.</p>
+            <h3>Sin Intermediarios</h3>
+            <p>Conectamos pescadores con compradores para un precio justo.</p>
           </div>
         </div>
       </section>
       
-      <section className="info-section" style={{backgroundColor: '#f8f9fa'}}>
-        <h2>Acerca de Nosotros</h2>
-        <p style={{maxWidth: '800px', margin: '0 auto', fontSize: '1.1rem'}}>
-            Fundada hace más de 30 años en el puerto de Veracruz, comenzamos como una pequeña embarcación familiar. 
-            Hoy somos un referente de la lonja, manteniendo la tradición de calidad y frescura.
-        </p>
-      </section>
-
-      <section className='info-section'>
-        <div className='features-grid'>
-            <div className='feature-card'>
-                <h3>Nuestra Visión</h3>
-                <p>Ser la plataforma de marisco en línea líder en el Golfo de México, reconocida por la excelencia 
-                    en el servicio y la sostenibilidad, llevando el sabor del mar a cada rincón del país.
-                </p>
-            </div>
-            <div className='feature-card'>
-                <h3>Nuestro Compromiso</h3>
-                <p>Nuestro compromiso es doble: con la calidad de nuestros productos, asegurando el mejor manejo 
-                    desde la pesca hasta la entrega, y con nuestros clientes, ofreciendo precios justos y transparentes.
-                </p>
-            </div>
+      <section className="about-section">
+        <div className="about-content">
+          <h2>Nuestra Historia</h2>
+          <p>
+            Más de 30 años navegando las aguas del Golfo. Lo que empezó como una lancha familiar, 
+            hoy es la plataforma digital líder en distribución de mariscos.
+          </p>
         </div>
       </section>
 
-      <section className="info-section" style={{backgroundColor: '#f8f9fa', color: 'black'}}>
-        <h2>Nuestros Horarios</h2>
-        <p>Lunes a Sábado: 4:00 AM - 2:00 PM</p>
-        <p>Domingos: 6:00 AM - 12:00 PM</p>
-      </section>
-
-      <section className="info-section" style={{ backgroundColor: '#fff' }}>
-        <h2>Nuestros Productos Destacados</h2>
-        <p style={{marginBottom: '2rem', fontSize: '1.1rem', color: '#666'}}>
-          Contamos con una gran variedad de productos y una excelente calidad que nuestros clientes respaldan.
-        </p>
-        
+      <section className="products-section">
+        <h2 className="section-title">Favoritos del Mes</h2>
         <div className="products-grid">
           {productosDestacados.map((prod) => (
             <div key={prod.id} className="product-card">
-              <div className="product-img-container">
-                <img src={prod.img} alt={prod.nombre} />
+              <div className="card-image">
+                 {/* Placeholder para que no rompa si no hay imagen real */}
+                 <img src={prod.img} alt={prod.nombre} onError={(e) => e.target.src='https://via.placeholder.com/300'} />
               </div>
-              <div className="product-info">
+              <div className="card-details">
                 <h3>{prod.nombre}</h3>
-                <p className="product-desc">{prod.desc}</p>
-                <span className="product-price">{prod.precio}</span>
+                <p>{prod.desc}</p>
+                <div className="price-tag">{prod.precio}</div>
               </div>
             </div>
           ))}
         </div>
-
-        <div style={{ marginTop: '3rem' }}>
-          <button onClick={() => navigate('/tienda')} className="btn-view-more">
-            Ver todo el catálogo →
-          </button>
-        </div>
+        <button onClick={() => navigate('/login')} className="btn-outline">Ver todo el menú →</button>
       </section>
 
       <footer className="site-footer">
-        <p>{new Date().getFullYear()} Sistema Lonja.</p>
-        <p>Hernández Nolasco Diego Humberto</p>
-        <p>Ortega Enriquez Alejandro</p>
-        <p>Proyecto Final Web 2</p>
+        <div className="footer-content">
+          <h3>Lonja de Veracruz</h3>
+          <p>Proyecto Final Web 2</p>
+          <div className="credits">
+            <span>Hernández Nolasco Diego Humberto</span> | 
+            <span>Ortega Enriquez Alejandro</span>
+          </div>
+        </div>
       </footer>
     </div>
   );
