@@ -2,44 +2,44 @@
 import api from '../config/axios';
 
 export const lotesAPI = {
-  getAll: () => api.get('/lote/todos'),
-  getById: (id) => api.get(`/lote/${id}`),
-  create: (data) => api.post('/lote/crear', data),
-  update: (id, data) => api.put(`/lote/actualizar/${id}`, data),
-  delete: (id) => api.delete(`/lote/borrar/${id}`),
-  getByDate: (fecha) => api.get(`/lote/por-dia/${fecha}`),
-  getByRange: (inicio, fin) => api.get(`/lote/rango/${inicio}/${fin}`)
+  getAll: () => api.get('/api/lote/todos'),
+  getById: (id) => api.get(`/api/lote/${id}`),
+  create: (data) => api.post('/api/lote/crear', data),
+  update: (id, data) => api.put(`/api/lote/actualizar/${id}`, data),
+  delete: (id) => api.delete(`/api/lote/borrar/${id}`),
+  getByDate: (fecha) => api.get(`/api/lote/por-dia/${fecha}`),
+  getByRange: (inicio, fin) => api.get(`/api/lote/rango/${inicio}/${fin}`)
 };
 
 export const comprasAPI = {
-  getAll: () => api.get('/compra/todos'),
-  create: (data) => api.post('/compra/crear', data),
-  getByDate: (fecha) => api.get(`/compra/por-dia/${fecha}`),
-  getByRange: (inicio, fin) => api.get(`/compra/rango/${inicio}/${fin}`)
+  getAll: () => api.get('/api/compra/todos'),
+  create: (data) => api.post('/api/compra/crear', data),
+  getByDate: (fecha) => api.get(`/api/compra/por-dia/${fecha}`),
+  getByRange: (inicio, fin) => api.get(`/api/compra/rango/${inicio}/${fin}`)
 };
 
 export const compradoresAPI = {
-  getAll: () => api.get('/comprador/todos'),
-  create: (data) => api.post('/comprador/crear', data)
+  getAll: () => api.get('/api/comprador/todos'),
+  create: (data) => api.post('/api/comprador/crear', data)
 };
 
 export const especiesAPI = {
-  getAll: () => api.get('/especie/todos'),
-  getById: (id) => api.get(`/especie/${id}`),
-  create: (data) => api.post('/especie/crear', data),
-  update: (id, data) => api.put(`/especie/actualizar/${id}`, data),
-  delete: (id) => api.delete(`/especie/borrar/${id}`),
-  getByLote: (id_lte) => api.get(`/especie/lote/${id_lte}`),
-  getAvailable: () => api.get('/especie/disponibles')
+  getAll: () => api.get('/api/especie/todos'),
+  getById: (id) => api.get(`/api/especie/${id}`),
+  create: (data) => api.post('/api/especie/crear', data),
+  update: (id, data) => api.put(`/api/especie/actualizar/${id}`, data),
+  delete: (id) => api.delete(`/api/especie/borrar/${id}`),
+  getByLote: (id_lte) => api.get(`/api/especie/lote/${id_lte}`),
+  getAvailable: () => api.get('/api/especie/disponibles')
 };
 
 export const tiposAPI = {
-  getAll: () => api.get('/tipo/todos'),
-  create: (data) => api.post('/tipo/crear', data)
+  getAll: () => api.get('/api/tipo/todos'),
+  create: (data) => api.post('/api/tipo/crear', data)
 };
 
 export const uploadAPI = {
-  uploadImage: (formData) => api.post('/upload', formData, {
+  uploadImage: (formData) => api.post('/api/upload', formData, {
     headers: {
       'Content-Type': 'multipart/form-data'
     }
